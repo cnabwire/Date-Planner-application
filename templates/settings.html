@@ -1,0 +1,8 @@
+<h2>Update Preferences</h2>
+<form method="POST">
+  <input type="number" name="frequency" value="{{ user.frequency }}" required><br>
+  <textarea name="likes">{{ user.likes }}</textarea><br>
+  <textarea name="dislikes">{{ user.dislikes }}</textarea><br>
+  <button type="submit">Update</button>
+</form>
+<a href="/dashboard">Back</a>

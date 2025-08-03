@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <h1>Welcome, {{ user.name }}</h1>
+
+    <h2>Your Next Date</h2>
+    <p>Your next date is planned for: <strong>{{ user.next_date }}</strong></p>
+
+    <h2>Suggestions Based on Your Interests</h2>
+    <ul>
+        {% for suggestion in suggestions %}
+            <li>{{ suggestion }}</li>
+        {% endfor %}
+    </ul>
+
+    <form method="POST" action="/update_date">
+        <button type="submit">Mark as Done</button>
+    </form>
+
+    <br>
+    <a href="/settings">Settings</a>
+    <a href="{{ url_for('logout') }}"><button>Logout</button></a>
+</body>
+<div>
+  {% for restaurant in restaurants %}
+      <h3>{{ restaurant.name }}</h3>
+      <img src="{{ restaurant.image_url }}" alt="{{ restaurant.name }}" style="width:200px;height:auto;">
+      <p>Rating: {{ restaurant.rating }}</p>
+  {% endfor %}
+</div>
+</html>

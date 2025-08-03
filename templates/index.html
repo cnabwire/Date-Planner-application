@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Date Planner Apllication</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1>Busy? Let us plan Your Date with ease</h1>
+    <form method="POST">
+        <label>Location ID:</label>
+        <input type="text" name="location_id" placeholder="e.g., 304554 (Nairobi)">
+        <br>
+        <label>Interest:</label>
+        <input type="text" name="query" placeholder="e.g., romantic dinner">
+        <br><br>
+        <button type="submit">Find Date Ideas</button>
+    </form>
+
+    {% if data.restaurants %}
+        <h2>Restaurants</h2>
+        <ul>
+            {% for r in data.restaurants %}
+                <li>{{ r.name }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if data.videos %}
+        <h2>YouTube Suggestions</h2>
+        <ul>
+            {% for v in data.videos %}
+                <li>{{ v.title }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if data.stays %}
+        <h2>Airbnb Stays</h2>
+        <ul>
+            {% for s in data.stays %}
+                <li>{{ s.name or "Stay Option" }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
+
+

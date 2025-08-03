@@ -1,0 +1,15 @@
+<h1> Welcome to the Date planner Application</h1>
+<h2>Login</h2>
+<form method="POST" action="/login">
+    <label for="name">Name:</label>
+    <input type="text" name="name" id="name" required>
+    <label for="password">Password:</label>
+    <input type="password" name="password" id="password" required>
+    <input type="submit" value="Login">
+    <input type="hidden" name="next" value="{{ next }}">
+    <p>Don't have an account? <a href="/register">Create one</a></p>
+    {% if error %}
+    <p style="color: red;">{{ error }}</p>
+    {% endif %}
+    
+</form>
